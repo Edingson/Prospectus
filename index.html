@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PMDC Prospectus</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --gold-dark: #8a6a2a;
+  --brown-deep: #1a0e05;
+  --brown-mid: #3d1f08;
+  --brown-light: #6b4a20;
+  --parchment: #f5ede0;
+  --parchment-light: #fdf5e6;
+  --ink: #2c1a08;
+  --ink-light: #4a2e10;
+}
+
+html, body {
+  min-height: 100vh;
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+body {
+  background: #0f0804;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 40%, rgba(180,100,20,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 85% 20%, rgba(160,90,15,0.08) 0%, transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(180,120,40,0.015) 40px,
+      rgba(180,120,40,0.015) 41px
+    );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 48px;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  width: 100%; max-width: 860px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 18px; padding: 0 2px;
+}
+
+.college-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* Updated logo to be an image tag wrapped in a circle */
+.brand-crest {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gold);
+  background-color: var(--brown-deep);
+}
+
+.brand-text { line-height: 1.2; }
+
+.brand-name {
+  font-family: 'Cinzel', serif;
+  font-size: 12px; letter-spacing: 1.5px;
+  color: var(--gold); text-transform: uppercase;
+  display: block;
+}
+
+.brand-sub {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px; color: rgba(201,168,76,0.6);
+  letter-spacing: 1px; font-style: italic;
+}
+
+.admission-btn {
+  background: var(--gold);
+  color: var(--brown-deep);
+  text-decoration: none;
+  padding: 9px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  border-radius: 1px;
+  transition: all 0.25s;
+  box-shadow: 0 2px 12px rgba(201,168,76,0.3);
+}
+.admission-btn:hover { background: var(--gold-light); box-shadow: 0 4px 20px rgba(201,168,76,0.5); }
+
+/* ── BOOK SHELL ── */
+.book-shell {
+  width: 100%; max-width: 860px;
+  position: relative;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px #6a4a18,
+    0 0 0 3px var(--gold),
+    0 0 0 5px #6a4a18,
+    0 0 0 9px #2a1808,
+    0 0 0 10px #6a4a18,
+    16px 24px 80px rgba(0,0,0,0.85),
+    -6px 0 30px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  background: var(--parchment);
+}
+
+/* Inner frame line */
+.book-shell::before {
+  content: '';
+  position: absolute; inset: 10px;
+  border: 1px solid rgba(180,130,40,0.3);
+  pointer-events: none; z-index: 20;
+}
+
+/* Spine shadow */
+.book-shell::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; width: 18px; height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.15), transparent);
+  border-radius: 3px 0 0 3px;
+  pointer-events: none; z-index: 21;
+}
+
+/* Corner ornaments */
+.co {
+  position: absolute; width: 44px; height: 44px; z-index: 22; pointer-events: none;
+}
+.co-tl { top: 4px; left: 4px; }
+.co-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.co-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.co-br { bottom: 4px; right: 4px; transform: scale(-1,-1); }
+
+/* ── PAGE LOADER ── */
+.page-loader {
+  position: absolute; inset: 0;
+  background: var(--parchment);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 18px;
+  z-index: 30; border-radius: 3px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.15s;
+}
+.page-loader.active { opacity: 1; pointer-events: all; }
+
+.loader-ornament {
+  width: 60px; height: 60px;
+  border: 1.5px solid rgba(201,168,76,0.3);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-inner {
+  position: absolute; inset: 10px;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-bottom-color: var(--gold-dark);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite reverse;
+}
+.loader-wrap { position: relative; width: 60px; height: 60px; }
+
+.loader-text {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 3px;
+  color: var(--gold-dark); text-transform: uppercase;
+}
+
+.loader-dots { display: flex; gap: 6px; }
+.loader-dots span {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold);
+  animation: ldot 1.2s ease-in-out infinite;
+}
+.loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes ldot { 0%,80%,100%{opacity:0.2;transform:scale(0.8)} 40%{opacity:1;transform:scale(1.2)} }
+
+/* ── PAGES ── */
+.page-wrap {
+  padding: 56px 60px 50px;
+  min-height: 700px;
+  position: relative;
+}
+
+.page-content { display: none; animation: pgIn 0.5s ease both; }
+.page-content.active { display: block; }
+@keyframes pgIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TYPOGRAPHY ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--brown-mid); color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: 9.5px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 4px 14px; margin-bottom: 14px;
+}
+
+.page-title {
+  font-family: 'Cinzel', serif;
+  font-size: 20px; color: var(--brown-mid);
+  text-align: center; letter-spacing: 2.5px;
+  line-height: 1.3; margin-bottom: 6px;
+}
+
+.divider {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 auto 26px; justify-content: center;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; max-width: 130px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.divider-icon { font-size: 16px; color: var(--gold); }
+
+.body-text {
+  font-size: 15.5px; line-height: 1.8;
+  color: var(--ink); margin-bottom: 14px;
+  text-align: justify; /* Justify applied globally to paragraphs */
+}
+
+.dropcap::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 700; color: #8a4a10;
+  float: left; line-height: 0.75; margin: 6px 10px 0 0;
+}
+
+.pull-quote {
+  background: var(--parchment-light);
+  border-left: 4px solid var(--gold);
+  border-top: 1px solid rgba(201,168,76,0.25);
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+  padding: 16px 22px; margin: 18px 0;
+}
+.pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 16.5px;
+  color: #5c3010; line-height: 1.65;
+  text-align: justify;
+}
+
+.section-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; color: var(--brown-mid);
+  font-style: italic; margin: 20px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(201,168,76,0.3);
+}
+
+/* ── IMAGES ── */
+.two-col-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+.two-col-imgs img { width: 100%; height: 150px; object-fit: cover; border: 1.5px solid var(--gold); }
+
+/* Principal Image Box */
+.principal-box {
+  float: right;
+  width: 130px;
+  margin: 6px 0 15px 22px;
+  text-align: center;
+}
+.principal-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  background-color: var(--parchment-light);
+  padding: 2px;
+}
+.principal-name {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: var(--brown-mid);
+  font-weight: 700;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ── STATS BAND ── */
+.stats-band {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: rgba(201,168,76,0.25);
+  border: 1px solid rgba(201,168,76,0.3);
+  margin: 18px 0;
+}
+.stat-cell {
+  background: var(--parchment-light);
+  padding: 14px 10px; text-align: center;
+}
+.stat-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #8a4a10; }
+.stat-lbl { font-family: 'Cinzel', serif; font-size: 10px; color: var(--brown-light); letter-spacing: 1px; margin-top: 3px; }
+
+/* ── ORDERED LIST ── */
+.doc-list { list-style: none; padding: 0; counter-reset: dlist; }
+.doc-list li {
+  counter-increment: dlist;
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 8px 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.doc-list li div { font-size: 15px; color: var(--ink); line-height: 1.65; text-align: justify; }
+.doc-list li::before {
+  content: counter(dlist);
+  min-width: 22px; height: 22px;
+  background: var(--brown-mid); color: var(--gold);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700;
+  flex-shrink: 0; margin-top: 2px;
+}
+
+/* ── CRITERIA LIST ── */
+.criteria-list { list-style: none; padding: 0; }
+.criteria-list li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 7px 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.criteria-list li div { font-size: 15px; color: var(--ink); line-height: 1.65; text-align: justify; }
+.criteria-list li::before {
+  content: '◆';
+  color: var(--gold); font-size: 9px; margin-top: 6px; flex-shrink: 0;
+}
+
+/* ── FEE TABLE ── */
+.fee-table {
+  width: 100%; border-collapse: collapse;
+  margin: 14px 0 20px; font-size: 15px;
+}
+.fee-table thead tr { background: var(--brown-mid); color: var(--parchment); }
+.fee-table th {
+  padding: 10px 14px; font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 1px; text-align: left;
+}
+.fee-table td { padding: 8px 14px; border-bottom: 1px solid rgba(201,168,76,0.15); color: var(--ink); }
+.fee-table tr:nth-child(even) td { background: rgba(201,168,76,0.06); }
+.fee-table .sl-col { width: 50px; text-align: center; color: var(--brown-light); }
+.fee-table tfoot tr td {
+  background: rgba(201,168,76,0.18);
+  font-family: 'Playfair Display', serif;
+  font-size: 15.5px; font-weight: 700; color: var(--brown-mid);
+  border-top: 2px solid var(--gold); padding: 11px 14px;
+}
+
+/* ── COURSE TABLE ── */
+.course-table {
+  width: 100%; border-collapse: collapse;
+  margin: 12px 0 18px; font-size: 14.5px;
+}
+.course-table thead tr { background: var(--brown-mid); color: var(--parchment); }
+.course-table th {
+  padding: 9px 12px; font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: 1px; text-align: left;
+}
+.course-table td { padding: 8px 12px; border-bottom: 1px solid rgba(201,168,76,0.12); color: var(--ink); }
+.course-table tr:nth-child(even) td { background: rgba(201,168,76,0.05); }
+.course-code { font-family: 'Cinzel', serif; font-size: 11px; color: var(--brown-light); letter-spacing: 0.5px; }
+
+/* ── EXAM POINTS ── */
+.exam-points { list-style: none; padding: 0; }
+.exam-points li {
+  display: flex; gap: 12px; padding: 8px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.exam-points li div { font-size: 15px; color: var(--ink); line-height: 1.65; text-align: justify; }
+.exam-num {
+  min-width: 24px; height: 24px;
+  border: 1px solid var(--gold); color: var(--gold-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: 10px;
+  flex-shrink: 0; margin-top: 2px;
+}
+
+/* ── CONDUCT ITEMS ── */
+.conduct-section { margin-bottom: 20px; }
+.conduct-section-title {
+  font-family: 'Cinzel', serif; font-size: 12px;
+  letter-spacing: 2px; color: var(--gold);
+  background: var(--brown-mid); padding: 7px 14px;
+  margin-bottom: 0; text-transform: uppercase;
+}
+.conduct-list { list-style: none; padding: 0; }
+.conduct-item {
+  display: flex; gap: 12px; padding: 9px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  align-items: flex-start;
+}
+.conduct-num {
+  min-width: 28px; height: 20px;
+  font-family: 'Cinzel', serif; font-size: 10px;
+  color: var(--gold-dark); flex-shrink: 0;
+  margin-top: 3px; letter-spacing: 0.5px;
+}
+.conduct-text { font-size: 14.5px; color: var(--ink); line-height: 1.6; text-align: justify; }
+
+/* ── PAGE NUMBER ── */
+.page-footer {
+  text-align: center;
+  font-family: 'Cinzel', serif; font-size: 10px;
+  color: var(--gold-dark); letter-spacing: 2.5px;
+  margin-top: 30px; padding-top: 14px;
+  border-top: 1px solid rgba(201,168,76,0.22);
+}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  width: 100%; max-width: 860px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-top: 18px; padding: 0 2px;
+}
+
+.nav-btn {
+  background: var(--gold); color: var(--brown-deep);
+  border: none; padding: 11px 26px;
+  font-family: 'Cinzel', serif; font-size: 10px;
+  font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; border-radius: 1px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 10px rgba(201,168,76,0.25);
+}
+.nav-btn:hover:not(:disabled) { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,0.4); }
+.nav-btn:disabled { background: #3a2a14; color: #6a5a3a; cursor: not-allowed; box-shadow: none; }
+
+.nav-center { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pg-indicator { font-family: 'Cinzel', serif; font-size: 12px; color: var(--gold); letter-spacing: 2px; }
+
+.dots { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 280px; }
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #4a3a1a; cursor: pointer;
+  transition: all 0.25s;
+}
+.dot.active { background: var(--gold); width: 16px; border-radius: 3px; }
+.dot:hover:not(.active) { background: var(--gold-dark); }
+
+/* ── HIGHLIGHT BOX ── */
+.info-box {
+  background: var(--parchment-light);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 14px 18px; margin: 14px 0;
+  border-radius: 1px;
+}
+.info-box p { font-size: 14.5px; color: var(--ink); line-height: 1.65; text-align: justify; }
+
+/* ── NOTE ── */
+.note-box {
+  background: rgba(201,168,76,0.08);
+  border-left: 3px solid var(--gold);
+  padding: 10px 16px; margin: 12px 0;
+  font-size: 14px; color: var(--brown-light);
+  font-style: italic;
+  text-align: justify;
+}
+
+/* ── SMALL TABLE WRAPPER ── */
+.table-label {
+  font-family: 'Cinzel', serif; font-size: 11px;
+  color: var(--brown-mid); letter-spacing: 1.5px;
+  margin-bottom: 6px; text-transform: uppercase;
+}
+
+hr.gold-rule { border: none; border-top: 1px solid rgba(201,168,76,0.3); margin: 20px 0; }
+
+strong { color: var(--brown-mid); }
+em { color: var(--brown-light); }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="college-brand">
+    <img src="https://via.placeholder.com/100/c9a84c/1a0e05?text=Logo" alt="College Logo" class="brand-crest"/>
+    
+    <div class="brand-text">
+      <span class="brand-name">Patharkhmah Model Degree College</span>
+      <span class="brand-sub">Ri-Bhoi District, Meghalaya · Est. 2022</span>
+    </div>
+  </div>
+  <a href="https://mcap.nic.in/" target="_blank" class="admission-btn">Admission Open →</a>
+</div>
+
+<div class="book-shell" id="bookShell">
+
+  <svg class="co co-tl" viewBox="0 0 44 44" fill="none"><path d="M5 5L5 39" stroke="#c9a84c" stroke-width="1.5"/><path d="M5 5L39 5" stroke="#c9a84c" stroke-width="1.5"/><circle cx="5" cy="5" r="3.5" fill="#c9a84c" opacity="0.8"/><circle cx="22" cy="5" r="1.5" fill="#c9a84c" opacity="0.4"/><circle cx="5" cy="22" r="1.5" fill="#c9a84c" opacity="0.4"/><path d="M10 10L15 10L10 15Z" fill="#c9a84c" opacity="0.35"/><path d="M5 12L12 5" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"/></svg>
+  <svg class="co co-tr" viewBox="0 0 44 44" fill="none"><path d="M5 5L5 39" stroke="#c9a84c" stroke-width="1.5"/><path d="M5 5L39 5" stroke="#c9a84c" stroke-width="1.5"/><circle cx="5" cy="5" r="3.5" fill="#c9a84c" opacity="0.8"/><circle cx="22" cy="5" r="1.5" fill="#c9a84c" opacity="0.4"/><circle cx="5" cy="22" r="1.5" fill="#c9a84c" opacity="0.4"/><path d="M10 10L15 10L10 15Z" fill="#c9a84c" opacity="0.35"/><path d="M5 12L12 5" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"/></svg>
+  <svg class="co co-bl" viewBox="0 0 44 44" fill="none"><path d="M5 5L5 39" stroke="#c9a84c" stroke-width="1.5"/><path d="M5 5L39 5" stroke="#c9a84c" stroke-width="1.5"/><circle cx="5" cy="5" r="3.5" fill="#c9a84c" opacity="0.8"/><circle cx="22" cy="5" r="1.5" fill="#c9a84c" opacity="0.4"/><circle cx="5" cy="22" r="1.5" fill="#c9a84c" opacity="0.4"/><path d="M10 10L15 10L10 15Z" fill="#c9a84c" opacity="0.35"/><path d="M5 12L12 5" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"/></svg>
+  <svg class="co co-br" viewBox="0 0 44 44" fill="none"><path d="M5 5L5 39" stroke="#c9a84c" stroke-width="1.5"/><path d="M5 5L39 5" stroke="#c9a84c" stroke-width="1.5"/><circle cx="5" cy="5" r="3.5" fill="#c9a84c" opacity="0.8"/><circle cx="22" cy="5" r="1.5" fill="#c9a84c" opacity="0.4"/><circle cx="5" cy="22" r="1.5" fill="#c9a84c" opacity="0.4"/><path d="M10 10L15 10L10 15Z" fill="#c9a84c" opacity="0.35"/><path d="M5 12L12 5" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"/></svg>
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-wrap">
+      <div class="loader-ornament"></div>
+      <div class="loader-inner"></div>
+    </div>
+    <div class="loader-text">Turning Page</div>
+    <div class="loader-dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="page-wrap">
+
+    <div class="page-content active" id="p1">
+      <div class="badge">Welcome · Prospectus 2026–2027</div>
+      <div class="page-title">Message from the Principal</div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <div class="principal-box">
+        <img src="img/Principal.jpeg" alt="Smt. Phuhlin Mukhim" class="principal-img"/>
+        <div class="principal-name">Smt. Phuhlin Mukhim</div>
+      </div>
+
+      <p class="body-text dropcap">Patharkhmah Model Degree College, Patharkhmah established in 2022 is a young and dynamic Educational Institution in Patharkhmah. It is the first Government College in Ri-Bhoi District initiated under Rashtriya Uchchatar Siksha Abhiyan (RUSA). Since its inception its aim is to provide quality and affordable higher learning to the society within the District/State.</p>
+
+      <p class="body-text">P.M.D.C aimed to provide facilities and amenities to the rural population in terms of educational infrastructure and other facilities so as to encourage investment of education within the state/district itself. Promotion of social, economic and innovative subjects which will allow students to concentrate and improve in a specific field of their interest.</p>
+
+      <div class="pull-quote">
+        <p>"A hearty welcome to Patharkhmah Model Degree College. The College sincerely hopes to offer the best of education that can be afforded — however your admission will depend upon your academic performance. Let it enlighten you to your road of success and let your life shine."</p>
+      </div>
+
+      <div class="stats-band">
+        <div class="stat-cell"><div class="stat-num">2022</div><div class="stat-lbl">Year Established</div></div>
+        <div class="stat-cell"><div class="stat-num">10.09</div><div class="stat-lbl">Acres of Campus</div></div>
+        <div class="stat-cell"><div class="stat-num">RUSA</div><div class="stat-lbl">Funded Under</div></div>
+      </div>
+
+      <div class="page-footer">Page 1 · Message from the Principal</div>
+    </div>
+
+    <div class="page-content" id="p2">
+      <div class="badge">Affiliation &amp; About</div>
+      <div class="page-title">Affiliation to Captain Williamson Sangma<br/>State University &amp; About the College</div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <div class="section-sub" style="margin-top: 0;">Affiliation</div>
+      <p class="body-text">Patharkhmah Model Degree College, Patharkhmah is affiliated with the first State University.</p>
+      <p class="body-text"><strong>Captain Williamson Sangma State University</strong>, located at Balalgre Village in the South West Garo Hills District of Meghalaya, is the first state university and was inaugurated on the <strong>14th January 2025</strong>, by the Honourable Chief Minister, Shri. Conrad K. Sangma.</p>
+      <p class="body-text">The State University aims to provide opportunities for the marginalized section of communities in Meghalaya to access and pursue higher education.</p>
+
+      <div class="section-sub">About the College</div>
+
+      <div class="two-col-imgs">
+        <img src="img/College.jpg" alt="College building"/>
+        <img src="img/Students.jpeg" alt="Students"/>
+      </div>
+
+      <p class="body-text">Established in 2022, Patharkhmah Model Degree College is a young and dynamic institution of higher education in Patharkhmah, Ri-Bhoi District of Meghalaya.</p>
+      <p class="body-text">The college is located on a hill top in Patharkhmah, and spread over an area of <strong>10.09 acres</strong> and is known for its scenic beauty which is conducive to academic activities.</p>
+      <p class="body-text">At Present, the college offers degree courses in the <strong>Arts stream</strong> with Science and Commerce stream to be introduced in the near future.</p>
+      <p class="body-text">Starting from a very humble origin, P.M.D.C has striven to promote the youth of Meghalaya particularly Ri-Bhoi District in social, economic and innovative subjects. This enables students to focus and excel in their chosen areas of interest and inspires them towards selfless and dedicated service to the nation.</p>
+
+      <div class="page-footer">Page 2 · Affiliation &amp; About the College</div>
+    </div>
+
+    <div class="page-content" id="p3">
+      <div class="badge">Admissions · 2026–2027</div>
+      <div class="page-title">Admission Procedure</div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <p class="body-text">Applications for Admission to the college in the prescribed forms will be accepted immediately after the publication of the HSSLC Results conducted by the Meghalaya Board of School Education (MBOSE). Each application form must be accompanied by:</p>
+
+      <ol class="doc-list">
+        <li><div>A recent Passport size Photograph.</div></li>
+        <li><div>A self attested copy of the Marksheet of the last Class XII examination from the Board/University.</div></li>
+        <li><div>A self-attested copy of the Character Certificate from the school/college last attended.</div></li>
+        <li><div>Scheduled Caste/ST/OBC Certificates.</div></li>
+        <li><div>Differently-abled persons are required to provide attested copies of relevant documents.</div></li>
+        <li><div>Transfer Certificate from the school/college last attended.</div></li>
+        <li><div>Students coming from other Boards or Universities other than MBOSE or NEHU must submit their Migration Certificate along with their application <em>[within one month after admission]</em>.</div></li>
+      </ol>
+
+      <div class="note-box">Admission forms not having all the required documents will not be accepted. Applications are screened by the Admission Committee constituted by the college. Students who are selected will be notified and granted admission. After admission is granted, the prescribed fees must be deposited in the Bank on the stipulated date and time; otherwise the admission will stand cancelled.</div>
+
+      <div class="section-sub">Admission Criteria (Policy)</div>
+      <ul class="criteria-list">
+        <li><div>Students, who have passed Class XII in their respective streams or an equivalent examination from a recognized Board in India, shall be eligible for admission into the 1st Semester of FYUG.</div></li>
+        <li><div>Students who have passed Class XII or an equivalent examination from a recognized Board in India or abroad have the option to change to Arts stream.</div></li>
+        <li><div>Students who have passed Class XII or an equivalent examination in a particular year will be given preference for admission during the same year.</div></li>
+        <li><div>Few seats are reserved for differently-abled students.</div></li>
+        <li><div>All admissions shall be based on merit and in accordance with the reservation policy of the Government of Meghalaya.</div></li>
+      </ul>
+
+      <div class="page-footer">Page 3 · Admission Procedure</div>
+    </div>
+
+    <div class="page-content" id="p4">
+      <div class="badge">Facilities &amp; Examinations</div>
+      <div class="page-title">Hostel Facility &amp; Examination System</div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <div class="two-col-imgs">
+        <img src="Img/Exam.jpeg" alt="Hostel"/>
+        <img src="Img/Exam2.jpeg" alt="Meghalaya nature"/>
+      </div>
+
+      <div class="section-sub">Hostel Facility</div>
+      <p class="body-text">The college is currently developing hostel facilities for both <strong>boys and girls</strong>, which are planned to be opened in the near future. Once completed, students may apply for hostel accommodation by paying the prescribed fees, and admission to the hostel shall be governed as per government rules.</p>
+
+      <div class="section-sub">Examination</div>
+      <ul class="exam-points">
+        <li><div class="exam-num">1</div><div>The FYUP course follows a semester system consisting of a total of <strong>8 semesters</strong>.</div></li>
+        <li><div class="exam-num">2</div><div>The <strong>first, third, fifth and seventh</strong> semesters are classified as Odd semesters.</div></li>
+        <li><div class="exam-num">3</div><div>The <strong>second, fourth, sixth and eighth</strong> semesters are classified as Even Semesters.</div></li>
+        <li><div class="exam-num">4</div><div>Assignments/internal tests are an integral part of the evaluation system, with strict adherence to University guidelines.</div></li>
+        <li><div class="exam-num">5</div><div>Students shall be allowed to progress to the next semester irrespective of failed papers/arrear papers subject to the payment of fees and fulfillment of other conditions prescribed by the University.</div></li>
+      </ul>
+
+      <div class="pull-quote">
+        <p>"Regular attendance and active participation in academic activities form the cornerstone of success at PMDC — shaping responsible citizens and future leaders."</p>
+      </div>
+
+      <div class="page-footer">Page 4 · Hostel Facility &amp; Examination</div>
+    </div>
+
+    <div class="page-content" id="p5">
+      <div class="badge">Financial Information</div>
+      <div class="page-title">Fee Structure for the 1st Semester</div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <p class="body-text" style="margin-bottom:16px;">The following fee structure applies to all students admitted to the <strong>Four Year Undergraduate Programme (FYUG)</strong> for the First Semester:</p>
+
+      <div class="table-label">Table: First Semester Fee Structure</div>
+      <table class="fee-table">
+        <thead>
+          <tr>
+            <th class="sl-col">Sl. No</th>
+            <th>Particulars</th>
+            <th style="text-align:right;">Fee (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="sl-col">1.</td><td>Admission Fee</td><td style="text-align:right;">40.00</td></tr>
+          <tr><td class="sl-col">2.</td><td>Monthly Tuition Fee @ ₹480.00 (× 6 months)</td><td style="text-align:right;">2,880.00</td></tr>
+          <tr><td class="sl-col">3.</td><td>Games and Sports Fee</td><td style="text-align:right;">170.00</td></tr>
+          <tr><td class="sl-col">4.</td><td>Magazine Fee</td><td style="text-align:right;">150.00</td></tr>
+          <tr><td class="sl-col">5.</td><td>Library Fee</td><td style="text-align:right;">350.00</td></tr>
+          <tr><td class="sl-col">6.</td><td>College Development Fee</td><td style="text-align:right;">900.00</td></tr>
+          <tr><td class="sl-col">7.</td><td>Internal Examination Fee</td><td style="text-align:right;">200.00</td></tr>
+          <tr><td class="sl-col">8.</td><td>Common Room Fee</td><td style="text-align:right;">50.00</td></tr>
+          <tr><td class="sl-col">9.</td><td>Identity Card Fee</td><td style="text-align:right;">70.00</td></tr>
+          <tr><td class="sl-col">10.</td><td>Registration Fee</td><td style="text-align:right;">200.00</td></tr>
+          <tr><td class="sl-col">11.</td><td>Enrollment Fee</td><td style="text-align:right;">150.00</td></tr>
+          <tr><td class="sl-col">12.</td><td>Electricity Fee (Repair)</td><td style="text-align:right;">50.00</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2"><strong>TOTAL</strong> <em style="font-size:13px;">(Rupees Five Thousand Two Hundred and Ten only)</em></td>
+            <td style="text-align:right;"><strong>₹ 5,210.00</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="page-footer">Page 5 · Fee Structure</div>
+    </div>
+
+    <div class="page-content" id="p6">
+      <div class="badge">Academic Programme</div>
+      <div class="page-title">Courses Offered (FYUG)<br/>Major &amp; Minor Subjects — First Semester</div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <p class="body-text">PMDC offers the <strong>FYUG Programme</strong> for various subjects, including English, Khasi, History, Education and Sociology.</p>
+
+      <div class="section-sub">Major: Course or Core Subject — Table 1</div>
+      <p class="body-text" style="font-size:14.5px;margin-bottom:8px;"><strong>Criteria for choosing a Major subject:</strong> Students must have obtained a certificate of successful completion of class XII or any other equivalent examination from any recognized Board of Secondary School Education.</p>
+
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th style="width:40px;">Sl. No</th>
+            <th>Subject</th>
+            <th>Name of The Course</th>
+            <th>Course Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1.</td><td>Education</td><td>Principles and Perspectives of Education</td><td class="course-code">EDN-100</td></tr>
+          <tr><td>2.</td><td>English</td><td>Introduction to Literary Studies</td><td class="course-code">ENG-100</td></tr>
+          <tr><td>3.</td><td>History</td><td>Pre-Historic India</td><td class="course-code">HIS-100</td></tr>
+          <tr><td>4.</td><td>Khasi</td><td>Ka Maitphang ia ka Litereshor Khasi</td><td class="course-code">KHA-100</td></tr>
+          <tr><td>5.</td><td>Sociology</td><td>Introduction to Sociology</td><td class="course-code">SOC-100</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-sub">Minor Subjects — Table 2</div>
+      <p class="body-text" style="font-size:14.5px;margin-bottom:8px;"><strong>Criteria for choosing a Minor Subject:</strong> Students are free to apply for one minor course as listed below. Once allotted, a student must continue throughout the programme except when a student changes Minor into Major or vice-versa at the beginning of the semester, subject to the fulfillment of the conditions laid down by the university.</p>
+
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th style="width:40px;">Sl. No</th>
+            <th>Subject</th>
+            <th>Name of The Course</th>
+            <th>Course Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1.</td><td>Education</td><td>Principles and Perspectives of Education</td><td class="course-code">EDN-100</td></tr>
+          <tr><td>2.</td><td>English</td><td>Introduction to Literary Studies</td><td class="course-code">ENG-100</td></tr>
+          <tr><td>3.</td><td>History</td><td>Pre-Historic India</td><td class="course-code">HIS-100</td></tr>
+          <tr><td>4.</td><td>Khasi</td><td>Ka Maitphang ia ka Litereshor Khasi</td><td class="course-code">KHA-100</td></tr>
+          <tr><td>5.</td><td>Sociology</td><td>Introduction to Sociology</td><td class="course-code">SOC-100</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note-box">*** Students are kindly requested to note that your major and minor subjects should not be the same.</div>
+
+      <div class="page-footer">Page 6 · Courses Offered — Major &amp; Minor Subjects</div>
+    </div>
+
+    <div class="page-content" id="p7">
+      <div class="badge">Additional Courses</div>
+      <div class="page-title">MDC · AEC · SEC · VAC<br/>Additional Course Offerings</div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <div class="section-sub">Multidisciplinary Course (MDC)</div>
+      <p class="body-text" style="font-size:14.5px;margin-bottom:8px;"><strong>Criteria for choosing MDC:</strong> Students can apply for one of the MDC courses as prescribed below:</p>
+      <div class="table-label">Table: MDC Courses</div>
+      <table class="course-table">
+        <thead><tr><th style="width:40px;">Sl. No</th><th>Name of The Course</th><th>Course Code</th></tr></thead>
+        <tbody>
+          <tr><td>1.</td><td>Culture and Society</td><td class="course-code">MDC-116</td></tr>
+          <tr><td>2.</td><td>Introduction to Indian Constitution</td><td class="course-code">MDC-117</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-sub">Ability Enhancement Course (AEC)</div>
+      <p class="body-text" style="font-size:14.5px;margin-bottom:8px;"><strong>Criteria for Choosing AEC:</strong> Students can apply for one of the AEC courses as prescribed below. Allotment of AEC courses will depend upon the marks/scores in the relevant language at Higher Secondary level subject to avail the seat.</p>
+      <div class="table-label">Table 3: Ability Enhancement Course</div>
+      <table class="course-table">
+        <thead><tr><th style="width:40px;">Sl. No</th><th>Name of The Course</th><th>Course Code</th></tr></thead>
+        <tbody>
+          <tr><td>1.</td><td>Communicative English – I</td><td class="course-code">ADC-121</td></tr>
+          <tr><td>2.</td><td>Ka Kylla Ktien bad Ka Literature Khasi</td><td class="course-code">ADC-123</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-sub">Skilled Enhancement Course (SEC)</div>
+      <p class="body-text" style="font-size:14.5px;margin-bottom:8px;"><strong>Criteria for Choosing SEC:</strong> Students can apply for the SEC Course offered by the college as listed below:</p>
+      <div class="table-label">Table 4: Skilled Enhancement Course</div>
+      <table class="course-table">
+        <thead><tr><th style="width:40px;">Sl. No</th><th>SEC Code</th><th>Name of The Course</th></tr></thead>
+        <tbody>
+          <tr><td>1.</td><td class="course-code">SEC-132</td><td>Life Skills and Education</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-sub">Value Added Course (VAC) — Compulsory</div>
+      <div class="table-label">Table 5: Value Added Course</div>
+      <table class="course-table">
+        <thead><tr><th style="width:40px;">Sl. No</th><th>VAC Code</th><th>Name of The Course</th></tr></thead>
+        <tbody>
+          <tr><td>1.</td><td class="course-code">VAC-140</td><td>Environmental Studies</td></tr>
+        </tbody>
+      </table>
+
+      <div class="page-footer">Page 7 · MDC · AEC · SEC · VAC Courses</div>
+    </div>
+
+    <div class="page-content" id="p8">
+      <div class="badge">Rules &amp; Regulations</div>
+      <div class="page-title">Students Code of Conduct<br/><span style="font-size:15px;letter-spacing:1.5px;">Section 1: Discipline</span></div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <p class="body-text">Patharkhmah Model Degree College enforces a Student Code of conduct covering academics, discipline, campus life and the use of social media within the college premises. The college strives to foster a culture of respect, integrity and excellence to be better citizens for the country and the harbingers of reform for the society.</p>
+      <p class="body-text">By outlining clear expectations and guidelines, the college aims to create a conducive learning environment for the students to thrive, enhance their personalities and maintain decorum of discipline in every area of life.</p>
+
+      <div class="conduct-section">
+        <div class="conduct-section-title">1. Discipline</div>
+        <ul class="conduct-list">
+          <li class="conduct-item"><span class="conduct-num">1.1</span><div class="conduct-text">Every student must reach the college campus on time for assembly.</div></li>
+          <li class="conduct-item"><span class="conduct-num">1.2</span><div class="conduct-text">Students are expected to follow a proper dress code within the campus and the classrooms.</div></li>
+          <li class="conduct-item"><span class="conduct-num">1.3</span><div class="conduct-text">The use of mobile phones during class hours is prohibited and is liable to punishment.</div></li>
+          <li class="conduct-item"><span class="conduct-num">1.4</span><div class="conduct-text">The consumption of betel nuts, alcohol, smoking or any form of substance abuse within the campus or the classrooms is strictly prohibited and is liable to punishment.</div></li>
+          <li class="conduct-item"><span class="conduct-num">1.5</span><div class="conduct-text">Students must wear their ID cards regularly on the college campus.</div></li>
+          <li class="conduct-item"><span class="conduct-num">1.6</span><div class="conduct-text">Any sort of misconduct or misbehavior towards lecturers or non-teaching staff is strictly prohibited and disciplinary actions shall be taken.</div></li>
+          <li class="conduct-item"><span class="conduct-num">1.7</span><div class="conduct-text">Students must refrain from mishandling or tampering with library books.</div></li>
+          <li class="conduct-item"><span class="conduct-num">1.8</span><div class="conduct-text"><strong>Ragging in any form is strictly prohibited in the college.</strong> Disciplinary action shall be taken against those who violate this rule.</div></li>
+        </ul>
+      </div>
+
+      <div class="page-footer">Page 8 · Code of Conduct — Section 1: Discipline</div>
+    </div>
+
+    <div class="page-content" id="p9">
+      <div class="badge">Rules &amp; Regulations</div>
+      <div class="page-title">Students Code of Conduct<br/><span style="font-size:15px;letter-spacing:1.5px;">Section 2: Academic Conduct</span></div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <div class="conduct-section">
+        <div class="conduct-section-title">2. Academic Conduct</div>
+        <ul class="conduct-list">
+          <li class="conduct-item"><span class="conduct-num">2.1</span><div class="conduct-text">Regular attendance and active participation in classes are mandatory. Students must achieve the required attendance percentage of <strong>90%</strong> to be eligible to sit for examinations.</div></li>
+          <li class="conduct-item"><span class="conduct-num">2.2</span><div class="conduct-text">Students must inform their respective academic councillors in case of absence and must submit a leave application the following day.</div></li>
+          <li class="conduct-item"><span class="conduct-num">2.3</span><div class="conduct-text">Students must submit their assignments and presentations on time as per requisite to the demand of the courses.</div></li>
+          <li class="conduct-item"><span class="conduct-num">2.4</span><div class="conduct-text">Students must refrain from indulging in cheating and unfair practices such as copying during examinations and replicating homework, assignments, projects, etc.</div></li>
+          <li class="conduct-item"><span class="conduct-num">2.5</span><div class="conduct-text">Class representatives are responsible for maintaining classroom decorum in the absence of lecturers.</div></li>
+          <li class="conduct-item"><span class="conduct-num">2.6</span><div class="conduct-text">Students are expected to participate in extracurricular activities to enhance their personality, communication skills and soft skills.</div></li>
+        </ul>
+      </div>
+
+      <div class="pull-quote">
+        <p>"Integrity in academics is not just a rule — it is the foundation of a lifetime of honest achievement and personal honour."</p>
+      </div>
+
+      <div class="page-footer">Page 9 · Code of Conduct — Section 2: Academic Conduct</div>
+    </div>
+
+    <div class="page-content" id="p10">
+      <div class="badge">Rules &amp; Regulations</div>
+      <div class="page-title">Students Code of Conduct<br/><span style="font-size:15px;letter-spacing:1.5px;">Section 3: Campus Conduct</span></div>
+      <div class="divider"><span class="divider-icon">✦</span></div>
+
+      <div class="conduct-section">
+        <div class="conduct-section-title">3. Campus Conduct</div>
+        <ul class="conduct-list">
+          <li class="conduct-item"><span class="conduct-num">3.1</span><div class="conduct-text">Students shall not spit or throw garbage, plastics or paper within the college premises.</div></li>
+          <li class="conduct-item"><span class="conduct-num">3.2</span><div class="conduct-text">Students are expected to maintain the cleanliness of the college campus.</div></li>
+          <li class="conduct-item"><span class="conduct-num">3.3</span><div class="conduct-text">Any form of insolent behaviour or attitude on the campus is strictly prohibited and is liable to disciplinary actions.</div></li>
+          <li class="conduct-item"><span class="conduct-num">3.4</span><div class="conduct-text">Plucking and damaging of plants and trees are strictly prohibited on the campus.</div></li>
+          <li class="conduct-item"><span class="conduct-num">3.5</span><div class="conduct-text">Loitering on campus during class hours is strictly prohibited.</div></li>
+          <li class="conduct-item"><span class="conduct-num">3.6</span><div class="conduct-text"><strong>Any damage to the infrastructure and property of the college shall result in a fine.</strong></div></li>
+        </ul>
+      </div>
+
+      <hr class="gold-rule"/>
+
+      <div class="stats-band">
+        <div class="stat-cell"><div class="stat-num">90%</div><div class="stat-lbl">Min. Attendance</div></div>
+        <div class="stat-cell"><div class="stat-num">8</div><div class="stat-lbl">Semesters (FYUG)</div></div>
+        <div class="stat-cell"><div class="stat-num">5</div><div class="stat-lbl">Major Subjects</div></div>
+      </div>
+
+      <div class="info-box">
+        <p><strong>Contact &amp; Admissions:</strong> Apply online via the MCAP Portal at <strong>mcap.meghalaya.gov.in</strong>. For enquiries, visit the college at Patharkhmah, Ri-Bhoi District, Meghalaya.</p>
+      </div>
+
+      <div class="info-box">
+        <p>email: <strong>pmdc.2025@meghalaya.gov.in / pmdccollege2025@gmail.com</strong> &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; phone:<strong>+91 12345 67890</strong></p>
+      </div>
+
+      <div class="page-footer">Page 10 · Code of Conduct — Section 3: Campus Conduct · End of Prospectus</div>
+    </div>
+
+  </div></div><div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="movePage(-1)" disabled>&#9666; Previous</button>
+  <div class="nav-center">
+    <div class="dots" id="dotsContainer"></div>
+    <div class="pg-indicator" id="pgIndicator">1 / 10</div>
+  </div>
+  <button class="nav-btn" id="nextBtn" onclick="movePage(1)">Next &#9656;</button>
+</div>
+
+<script>
+  const TOTAL = 10;
+  let current = 0;
+  let transitioning = false;
+
+  const pages = document.querySelectorAll('.page-content');
+  const loader = document.getElementById('pageLoader');
+  const indicator = document.getElementById('pgIndicator');
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const dotsC  = document.getElementById('dotsContainer');
+
+  // Build dots
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.title = 'Page ' + (i + 1);
+    d.addEventListener('click', () => { if (!transitioning) goTo(i); });
+    dotsC.appendChild(d);
+  }
+
+  function goTo(n) {
+    if (n === current || transitioning) return;
+    transitioning = true;
+
+    // Show loader
+    loader.classList.add('active');
+
+    setTimeout(() => {
+      // Switch page
+      pages[current].classList.remove('active');
+      dotsC.children[current].classList.remove('active');
+      current = Math.max(0, Math.min(n, TOTAL - 1));
+      pages[current].classList.add('active');
+      dotsC.children[current].classList.add('active');
+
+      // Update indicator & buttons
+      indicator.textContent = (current + 1) + ' / ' + TOTAL;
+      nextBtn.disabled = (current === TOTAL - 1);
+      prevBtn.disabled = (current === 0);
+
+      // Hide loader
+      loader.classList.remove('active');
+      transitioning = false;
+
+      // Scroll to top of book
+      document.getElementById('bookShell').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 700);
+  }
+
+  function movePage(step) {
+    goTo(current + step);
+  }
+</script>
+</body>
+</html>
